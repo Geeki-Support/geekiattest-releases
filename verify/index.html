@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Check a Geeki Attest record</title>
+<style>
+  :root { --teal:#004A66; --cyan:#00A9E0; --ink:#14262E; --muted:#5B6B73; --rule:#D8E2E7; --tint:#EEF6FA; --pass:#1E7B4C; --passbg:#E8F5EE; --warn:#8A5A00; --warnbg:#FFF4DC; --fail:#A12A2A; --failbg:#FBEAEA; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:#F6F9FB; line-height:1.5; }
+  header { background:var(--teal); color:#fff; border-bottom:4px solid var(--cyan); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+  header .wrap { display:flex; align-items:center; gap:12px; height:64px; }
+  .brand { font-family:"Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif; font-weight:700; font-size:22px; letter-spacing:.5px; }
+  .brand span { color:var(--cyan); font-weight:600; }
+  main { padding:28px 0 48px; }
+  h1 { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-size:32px; margin:0 0 6px; color:var(--teal); }
+  p.lead { margin:0 0 22px; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--rule); border-radius:0 8px 8px 0; border-left:5px solid var(--cyan); padding:18px 20px; margin:0 0 16px; }
+  .card h2 { margin:0 0 8px; font-size:18px; }
+  .result { border-left-width:5px; }
+  .result.pass { border-left-color:var(--pass); background:var(--passbg); }
+  .result.warn { border-left-color:var(--warn); background:var(--warnbg); }
+  .result.fail { border-left-color:var(--fail); background:var(--failbg); }
+  .result h2 { margin:0 0 4px; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:10px 0 0; font-size:15px; }
+  dt { color:var(--muted); }
+  dd { margin:0; overflow-wrap:anywhere; }
+  dd.mono { font-family:ui-monospace, Consolas, monospace; font-size:13.5px; }
+  .drop { display:block; border:2px dashed var(--rule); border-radius:0 8px 8px 0; padding:22px; text-align:center; cursor:pointer; background:#fff; }
+  .drop:focus-within, .drop.over { border-color:var(--cyan); background:var(--tint); }
+  .drop input { position:absolute; width:1px; height:1px; opacity:0; }
+  .drop b { color:var(--teal); }
+  ul.plain { margin:8px 0 0; padding-left:20px; }
+  small, .small { font-size:13.5px; color:var(--muted); }
+  footer { font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:14px; }
+  button { font:inherit; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">geeki <span>| ATTEST</span></div></div></header>
+<main class="wrap">
+  <h1>Check a training record</h1>
+  <p class="lead">Scan the QR code on a Geeki Attest certificate, or drop the record file from the company's evidence folder. Everything is checked here, in your browser. Nothing you open on this page is sent anywhere.</p>
+
+  <div id="linkResult"></div>
+
+  <section class="card">
+    <h2>Check the record file itself</h2>
+    <p class="small" style="margin-top:0">The record file ends in <code>.json</code> and sits in the company's evidence folder under <code>records</code>. Ask the company for it. This confirms that nothing in it has been changed since it was made.</p>
+    <label class="drop" id="drop"><input type="file" id="file" accept=".json,application/json"><b>Choose the record file</b> or drop it here</label>
+    <div id="fileResult" style="margin-top:14px"></div>
+  </section>
+
+  <section class="card">
+    <h2>What this check can and cannot tell you</h2>
+    <ul class="plain small">
+      <li><b>Fingerprint matches:</b> the record has not been edited since it was made.</li>
+      <li><b>Stamp is valid:</b> Geeki's stamping service saw this fingerprint at the time shown, so the record existed then. The service only ever receives the fingerprint, never the record.</li>
+      <li>A record proves internal training at one company. It is not a professional qualification.</li>
+      <li>The company holds the original records. Geeki Support holds none.</li>
+    </ul>
+  </section>
+
+  <footer>Geeki Attest is made by Geeki Support. This page keeps no data, sets no cookies and loads nothing from other sites.</footer>
+</main>
+
+<script>
+// ---- checks (kept free of page code so they can be tested) ----
+// Trusted stamping keys, filled in when the page is published: [{ id, key }] (base64, 32 bytes).
+const STAMP_KEYS = /*STAMP_KEYS*/[]/*END*/;
+
+function canonical(v) {
+  if (v === null || typeof v !== "object") return JSON.stringify(v);
+  if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+  const keys = Object.keys(v).sort((a, b) => { const x = utf8(a), y = utf8(b); for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] - y[i]; return x.length - y.length; });
+  return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
+}
+function utf8(s) { return new TextEncoder().encode(s); }
+function hex(buf) { return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+function b64(s) {
+  const t = String(s).trim().replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+  const padded = t + "===".slice((t.length + 3) % 4);
+  const bin = atob(padded); const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function sha256Hex(text) { return hex(await crypto.subtle.digest("SHA-256", utf8(text))); }
+async function fingerprint(record) {
+  const copy = { ...record }; delete copy.hash; delete copy.stamp;
+  return sha256Hex(canonical(copy));
+}
+// "valid", "invalid", "unknown-key" or "unsupported" (browser cannot check Ed25519).
+async function checkStamp(hash, stamp, keys) {
+  if (!stamp) return "none";
+  if (stamp.hash && stamp.hash !== hash) return "invalid";
+  const key = (keys || []).find((k) => k.id === stamp.keyId);
+  if (!key) return "unknown-key";
+  try {
+    const pub = await crypto.subtle.importKey("raw", b64(key.key), { name: "Ed25519" }, false, ["verify"]);
+    const msg = utf8(`GAT-STAMP-1|${hash}|${stamp.time}|${stamp.keyId}`);
+    return (await crypto.subtle.verify({ name: "Ed25519" }, pub, b64(stamp.sig), msg)) ? "valid" : "invalid";
+  } catch (e) {
+    return /Ed25519|algorithm|NotSupported/i.test(String(e && (e.name || e.message || e))) ? "unsupported" : "invalid";
+  }
+}
+// The QR link: #1~hash[~time~keyId~sig]
+function readLink(fragment) {
+  const parts = String(fragment || "").replace(/^#/, "").split("~").map((p) => { try { return decodeURIComponent(p); } catch { return ""; } });
+  if (parts[0] !== "1" || !/^[0-9a-f]{64}$/.test(parts[1] || "")) return null;
+  const out = { hash: parts[1], stamp: null };
+  if (parts.length >= 5) out.stamp = { hash: parts[1], time: parts[2], keyId: parts[3], sig: parts[4] };
+  return out;
+}
+// ---- end of checks ----
+
+if (typeof document !== "undefined") {
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const when = (iso) => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(undefined, { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }) + " UTC"; };
+  const stampText = {
+    valid: ["pass", "Stamp is valid"],
+    invalid: ["fail", "Stamp does not match"],
+    "unknown-key": ["warn", "Stamp key not recognised"],
+    unsupported: ["warn", "This browser cannot check the stamp"],
+    none: ["warn", "Not stamped"],
+  };
+  const stampLine = (s) => ({
+    valid: "Geeki's stamping service saw this fingerprint at the time shown.",
+    invalid: "The stamp was not made for this fingerprint, or it has been altered. Treat the record as unconfirmed.",
+    "unknown-key": "The stamp uses a key this page does not know. Ask the company to confirm the record from the original.",
+    unsupported: "Open this page in an up-to-date Chrome, Edge, Firefox or Safari to check the stamp.",
+    none: "The record was made without a stamp, for example offline. The company can confirm it against the original.",
+  }[s]);
+
+  async function showLink() {
+    const box = document.getElementById("linkResult");
+    const link = readLink(location.hash);
+    if (!location.hash) { box.innerHTML = ""; return; }
+    if (!link) { box.innerHTML = `<section class="card result fail"><h2>This link is not a Geeki Attest record</h2><p class="small">Scan the QR code on the certificate again, or check the record file below.</p></section>`; return; }
+    const s = await checkStamp(link.hash, link.stamp, STAMP_KEYS);
+    const [cls, title] = stampText[s];
+    box.innerHTML = `<section class="card result ${cls}"><h2>${title}</h2><p class="small" style="margin:0">${stampLine(s)}</p>
+      <dl><dt>Fingerprint</dt><dd class="mono">${esc(link.hash)}</dd>${link.stamp ? `<dt>Stamped</dt><dd>${esc(when(link.stamp.time))}</dd>` : ""}</dl>
+      <p class="small" style="margin-bottom:0">The QR code carries no name or company. To see who and what the record is for, check the record file below: its fingerprint must match this one.</p></section>`;
+  }
+
+  async function showFile(file) {
+    const box = document.getElementById("fileResult");
+    let record;
+    try { record = JSON.parse(await file.text()); } catch { box.innerHTML = `<div class="card result fail"><h2>That file could not be read</h2><p class="small" style="margin:0">Choose the record's .json file from the evidence folder.</p></div>`; return; }
+    if (!record || typeof record !== "object" || !record.hash || !record.id) { box.innerHTML = `<div class="card result fail"><h2>That is not a Geeki Attest record</h2></div>`; return; }
+    const fp = await fingerprint(record);
+    const intact = fp === record.hash;
+    const s = intact ? await checkStamp(fp, record.stamp, STAMP_KEYS) : "invalid";
+    const link = readLink(location.hash);
+    const matchesLink = link ? link.hash === fp : null;
+    const ok = intact && s === "valid" && matchesLink !== false;
+    const cls = !intact || s === "invalid" || matchesLink === false ? "fail" : ok ? "pass" : "warn";
+    const title = !intact ? "This record has been changed" : matchesLink === false ? "This file is not the record on the certificate" : s === "valid" ? "Record checked" : stampText[s][1];
+    const what = record.kind === "policy" ? "Signed a policy" : record.kind === "practice" ? "Practice inbox" : "Completed a training module";
+    const result = record.quiz ? `${record.quiz.percent}% (${record.quiz.score} of ${record.quiz.total}), ${record.quiz.passed ? "passed" : "not passed"}` : record.sign ? `Signed as ${record.sign.typedName || ""}` : "";
+    box.innerHTML = `<div class="card result ${cls}"><h2>${esc(title)}</h2>
+      <p class="small" style="margin:0">${intact ? "The fingerprint matches: nothing in the record has been edited since it was made." : "The fingerprint does not match the record. Something in the file was changed after it was made."} ${intact ? esc(stampLine(s)) : ""}</p>
+      <dl><dt>Record</dt><dd class="mono">${esc(record.id)}</dd><dt>Company</dt><dd>${esc(record.org)}</dd><dt>Person</dt><dd>${esc(record.user && (record.user.name || record.user.email) || "")}</dd>
+      <dt>What</dt><dd>${esc(what)}: ${esc(record.item && record.item.title || "")}${record.item && record.item.version ? ", version " + esc(record.item.version) : ""}</dd>
+      ${result ? `<dt>Result</dt><dd>${esc(result)}</dd>` : ""}<dt>Finished</dt><dd>${esc(when(record.finished))}</dd>
+      ${record.stamp ? `<dt>Stamped</dt><dd>${esc(when(record.stamp.time))}</dd>` : ""}<dt>Fingerprint</dt><dd class="mono">${esc(fp)}</dd></dl></div>`;
+  }
+
+  const input = document.getElementById("file"), drop = document.getElementById("drop");
+  input.addEventListener("change", () => input.files[0] && showFile(input.files[0]));
+  ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) showFile(f); });
+  window.addEventListener("hashchange", showLink);
+  showLink();
+}
+</script>
+</body>
+</html>

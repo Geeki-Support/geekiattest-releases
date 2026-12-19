@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Free staff risk check · Geeki Attest</title>
+<style>
+  :root { --teal:#004A66; --cyan:#00A9E0; --ink:#14262E; --muted:#5B6B73; --rule:#D8E2E7; --tint:#EEF6FA; --pass:#1E7B4C; --passbg:#E8F5EE; --warn:#8A5A00; --warnbg:#FFF4DC; --fail:#A12A2A; --failbg:#FBEAEA; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:#F6F9FB; line-height:1.5; }
+  header { background:var(--teal); color:#fff; border-bottom:4px solid var(--cyan); }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-weight:700; font-size:22px; }
+  .brand span { color:var(--cyan); font-weight:600; }
+  header a { color:#fff; font-size:14px; }
+  main { padding:26px 0 48px; }
+  h1 { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-size:32px; margin:0 0 6px; color:var(--teal); }
+  h2 { margin:0 0 8px; font-size:19px; }
+  .lead { color:var(--muted); margin:0 0 20px; }
+  .card { background:#fff; border:1px solid var(--rule); border-left:5px solid var(--cyan); border-radius:0 8px 8px 0; padding:18px 20px; margin:0 0 16px; }
+  .card.pass { border-left-color:var(--pass); background:var(--passbg); }
+  .card.warn { border-left-color:var(--warn); background:var(--warnbg); }
+  .card.fail { border-left-color:var(--fail); background:var(--failbg); }
+  .opts { display:grid; gap:10px; margin-top:12px; }
+  .opt { text-align:left; padding:12px 14px; border:1px solid var(--rule); border-left:5px solid var(--rule); border-radius:0 8px 8px 0; background:#fff; cursor:pointer; font:inherit; color:inherit; }
+  .opt:hover, .opt:focus-visible { border-left-color:var(--cyan); outline:none; background:var(--tint); }
+  .btn { display:inline-block; padding:11px 18px; border-radius:6px; border:1px solid var(--teal); background:var(--teal); color:#fff; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; }
+  .btn.ghost { background:#fff; color:var(--teal); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .bar { height:8px; background:var(--rule); border-radius:0 4px 4px 0; overflow:hidden; margin:6px 0 14px; }
+  .bar > i { display:block; height:100%; background:var(--cyan); }
+  .score { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-size:56px; font-weight:700; color:var(--teal); line-height:1; }
+  .code { font-family:ui-monospace, Consolas, monospace; font-size:28px; letter-spacing:2px; background:#fff; border:1px dashed var(--teal); padding:8px 14px; display:inline-block; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); }
+  th { color:var(--muted); font-weight:600; font-size:13.5px; }
+  textarea { width:100%; min-height:140px; font:inherit; padding:10px; border:1px solid var(--rule); border-radius:0 6px 6px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  footer { font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:14px; }
+  @media print { header, .noprint, footer { display:none !important; } body { background:#fff; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">geeki <span>| ATTEST</span></div><a href="#manager" class="noprint" id="toManager">For managers</a></div></header>
+<main class="wrap" id="app"></main>
+<div class="wrap"><footer>A free check from Geeki Support. Your answers stay on your phone or computer: nothing is sent or stored, and the page loads nothing from other sites.</footer></div>
+
+<script>
+// ---- check (kept free of page code so it can be tested) ----
+const TOPICS = [
+  { id: "receipts", name: "Fake alerts and receipts", course: "Scams that target Nigerian staff" },
+  { id: "codes", name: "OTP, PIN and BVN requests", course: "Scams that target Nigerian staff" },
+  { id: "boss", name: "The boss on a new number", course: "Scams that target Nigerian staff" },
+  { id: "invoice", name: "Changed bank details", course: "Payment and invoice fraud" },
+  { id: "phishing", name: "Fake sign-in links", course: "Phishing and social engineering" },
+  { id: "passwords", name: "Reused passwords", course: "Passwords and multi-factor sign-in" },
+  { id: "prompts", name: "Unexpected sign-in prompts", course: "Passwords and multi-factor sign-in" },
+  { id: "wifi", name: "Public Wi-Fi warnings", course: "Devices and remote work" },
+  { id: "data", name: "Customer data in AI tools", course: "NDPA basics" },
+  { id: "ransom", name: "A ransom screen", course: "Business continuity" },
+];
+const QUESTIONS = [
+  { topic: "receipts", q: "A customer shows a transfer receipt marked \"Successful\" and wants to leave with the goods. What do you do?", right: "Check the money is in the company account first", wrong: ["Let them go, the receipt is clear", "Take a photo of the receipt and let them go"] },
+  { topic: "codes", q: "A caller says they are from your bank and asks for the code just sent to your phone. What do you do?", right: "End the call and ring the bank on the number on your card", wrong: ["Read it out, the bank sent it", "Read out only the first three numbers"] },
+  { topic: "boss", q: "Your MD messages from a new number asking you to buy airtime for a client right now. What do you do?", right: "Call the MD on the number you already have", wrong: ["Buy it quickly, the MD is busy", "Reply asking if it is really them"] },
+  { topic: "invoice", q: "A regular supplier emails new bank details with this month's invoice. What do you do?", right: "Call them on the number already on file before paying", wrong: ["Update the details and pay", "Call the number in the email"] },
+  { topic: "phishing", q: "An email says your mailbox is full and links to a sign-in page. What do you do?", right: "Do not use the link; report the email", wrong: ["Sign in so you keep your email", "Forward it to colleagues to warn them"] },
+  { topic: "passwords", q: "You use the same password for work email and a shopping site. What is the risk?", right: "If the shop leaks it, criminals can get into your work email", wrong: ["None, as long as the password is long", "Only the shopping account is at risk"] },
+  { topic: "prompts", q: "At night, your phone asks you to approve a sign-in you did not start. What do you do?", right: "Deny it and report it", wrong: ["Approve it to make it stop", "Ignore it and go back to sleep"] },
+  { topic: "wifi", q: "Café Wi-Fi shows a certificate warning and asks you to continue anyway. What do you do?", right: "Stop, and use your phone's hotspot instead", wrong: ["Continue, cafés always show that", "Continue but avoid passwords"] },
+  { topic: "data", q: "You want a free AI tool to tidy a letter that includes a customer's account details. What do you do?", right: "Use only an approved tool, or remove the details first", wrong: ["Paste it in, it is only a letter", "Paste it in and delete the chat afterwards"] },
+  { topic: "ransom", q: "Shared files will not open and a message demands payment. What do you do first?", right: "Disconnect from the network and report it straight away", wrong: ["Pay quickly so work continues", "Restart and try again"] },
+];
+// Result code: GA1- then two letters for which of the ten were right (10 bits) and one check letter.
+const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function encode(correct) {
+  let bits = 0; correct.forEach((ok, i) => { if (ok) bits |= 1 << i; });
+  const check = (bits * 7 + 13) % 32;
+  return `GA1-${ALPHA[bits >> 5]}${ALPHA[bits & 31]}${ALPHA[check]}`;
+}
+function decode(code) {
+  const m = /^GA1-([A-Z2-9]{3})$/.exec(String(code).trim().toUpperCase().replace(/\s+/g, "").replace(/^GA1(?!-)/, "GA1-"));
+  if (!m) return null;
+  const [a, b, c] = [...m[1]].map((ch) => ALPHA.indexOf(ch));
+  if (a < 0 || b < 0 || c < 0 || a > 31) return null;
+  const bits = (a << 5) | b;
+  if (bits >= 1 << QUESTIONS.length || (bits * 7 + 13) % 32 !== c) return null;
+  return QUESTIONS.map((_, i) => !!(bits & (1 << i)));
+}
+function summarise(codes) {
+  const results = codes.map(decode).filter(Boolean);
+  const people = results.length;
+  const perTopic = TOPICS.map((t, i) => ({ ...t, right: results.filter((r) => r[i]).length }));
+  const average = people ? results.reduce((s, r) => s + r.filter(Boolean).length, 0) / people : 0;
+  const weakest = [...perTopic].sort((x, y) => x.right - y.right).slice(0, 3);
+  return { people, average, perTopic, weakest, skipped: codes.filter((c) => String(c).trim()).length - people };
+}
+// ---- end of check ----
+
+if (typeof document !== "undefined") {
+  const app = document.getElementById("app");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const TRIAL = "https://www.geekisupport.com/products";
+  let order = [], answers = [], step = 0;
+
+  function shuffle(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  function start() {
+    location.hash = "";
+    order = QUESTIONS.map((q) => shuffle([q.right, ...q.wrong]));
+    answers = []; step = 0;
+    app.innerHTML = `<h1>Free staff risk check</h1>
+      <p class="lead">Ten everyday situations, about five minutes. You will see your own score and what to brush up on. Your manager gets only a short result code if you choose to send it.</p>
+      <div class="card"><h2>Before you start</h2><ul class="small" style="margin:0;padding-left:20px"><li>Answer as you would on a busy day.</li><li>Nothing is sent or saved anywhere.</li><li>There are no trick questions.</li></ul><div class="row"><button class="btn" id="go">Start the check</button></div></div>`;
+    document.getElementById("go").onclick = ask;
+  }
+  function ask() {
+    const q = QUESTIONS[step];
+    app.innerHTML = `<p class="small" style="margin:0">Question ${step + 1} of ${QUESTIONS.length}</p><div class="bar"><i style="width:${(step / QUESTIONS.length) * 100}%"></i></div>
+      <div class="card"><h2>${esc(q.q)}</h2><div class="opts">${order[step].map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`;
+    app.querySelectorAll(".opt").forEach((b) => b.onclick = () => { answers.push(order[step][+b.dataset.i] === q.right); step++; step < QUESTIONS.length ? ask() : result(); });
+    app.querySelector(".opt").focus();
+  }
+  function result() {
+    const n = answers.filter(Boolean).length, code = encode(answers);
+    const cls = n >= 9 ? "pass" : n >= 6 ? "warn" : "fail";
+    const label = n >= 9 ? "Well done: you spotted almost every trick." : n >= 6 ? "Good start, with a few gaps that scammers use." : "Some of these tricks would work on you today. That is common, and quick to fix.";
+    const missed = QUESTIONS.map((q, i) => ({ q, ok: answers[i] })).filter((x) => !x.ok);
+    const msg = `My Geeki Attest staff risk check code is ${code}`;
+    app.innerHTML = `<h1>Your result</h1>
+      <div class="card ${cls}"><div class="score">${n}/10</div><p style="margin:6px 0 0">${label}</p></div>
+      ${missed.length ? `<div class="card"><h2>What the safe answer was</h2><ul style="margin:0;padding-left:20px">${missed.map((x) => `<li><b>${esc(TOPICS.find((t) => t.id === x.q.topic).name)}:</b> ${esc(x.q.right)}.</li>`).join("")}</ul></div>` : ""}
+      <div class="card"><h2>Send your code to your manager</h2><p class="small" style="margin-top:0">The code says only which of the ten you got right. It holds no name.</p><div class="code">${code}</div>
+        <div class="row noprint"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" id="copy">Copy code</button><button class="btn ghost" id="again">Take it again</button></div></div>`;
+    document.getElementById("copy").onclick = () => navigator.clipboard && navigator.clipboard.writeText(code).then(() => { document.getElementById("copy").textContent = "Copied"; });
+    document.getElementById("again").onclick = start;
+  }
+  function manager() {
+    app.innerHTML = `<h1>Your company's score</h1>
+      <p class="lead">Ask your staff to take the check at this page and send you their result code, for example by WhatsApp. Paste the codes below. Everything is worked out on this computer; nothing is sent.</p>
+      <div class="card noprint"><h2>Paste the codes</h2><textarea id="codes" placeholder="GA1-ABC&#10;GA1-XYZ"></textarea><div class="row"><button class="btn" id="calc">Show the company score</button><button class="btn ghost" id="back">Take the check myself</button></div></div><div id="out"></div>`;
+    document.getElementById("back").onclick = start;
+    document.getElementById("calc").onclick = () => {
+      const s = summarise(document.getElementById("codes").value.split(/[\s,;]+/).filter(Boolean));
+      const out = document.getElementById("out");
+      if (!s.people) { out.innerHTML = `<div class="card fail"><h2>No valid codes yet</h2><p class="small" style="margin:0">Codes look like GA1-ABC.</p></div>`; return; }
+      const pct = Math.round((s.average / 10) * 100);
+      const cls = pct >= 85 ? "pass" : pct >= 60 ? "warn" : "fail";
+      out.innerHTML = `<div class="card ${cls}"><h2>${s.people} ${s.people === 1 ? "person" : "people"} took the check${s.skipped ? ` (${s.skipped} code${s.skipped === 1 ? "" : "s"} could not be read)` : ""}</h2><div class="score">${pct}%</div><p style="margin:6px 0 0">Average ${s.average.toFixed(1)} of 10 situations handled safely.</p></div>
+        <div class="card"><h2>Situation by situation</h2><table><tr><th>Situation</th><th>Handled safely</th></tr>${s.perTopic.map((t) => `<tr><td>${esc(t.name)}</td><td>${Math.round((t.right / s.people) * 100)}%</td></tr>`).join("")}</table></div>
+        <div class="card warn"><h2>Where to start</h2><ol style="margin:0;padding-left:20px">${[...new Set(s.weakest.map((t) => t.course))].map((c) => `<li>The Geeki Attest course <b>${esc(c)}</b>, for ${esc(s.weakest.filter((t) => t.course === c).map((t) => t.name).join(" and "))}.</li>`).join("")}</ol>
+          <p class="small">Geeki Attest trains staff in short, narrated lessons and keeps a signed record for each person in your company's own folder, ready for your NDPA evidence.</p>
+          <div class="row noprint"><a class="btn" href="${TRIAL}" target="_blank" rel="noopener">Start a free 14-day trial</a><button class="btn ghost" onclick="window.print()">Print or save this page</button></div></div>`;
+    };
+  }
+  const route = () => (location.hash === "#manager" ? manager() : start());
+  window.addEventListener("hashchange", () => { if (location.hash === "#manager") manager(); });
+  route();
+}
+</script>
+</body>
+</html>
