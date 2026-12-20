@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Geeki Attest pricing</title>
+<meta name="description" content="Geeki Attest yearly plans for 5 to 250 people, in naira or US dollars, with a free 14 day trial.">
+<style>
+  :root { --teal:#004A66; --cyan:#00A9E0; --ink:#14262E; --muted:#5B6B73; --rule:#D8E2E7; --tint:#EEF6FA; --pass:#1E7B4C; --passbg:#E8F5EE; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:#F6F9FB; line-height:1.5; }
+  header { background:var(--teal); color:#fff; border-bottom:4px solid var(--cyan); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  header .wrap { display:flex; align-items:center; gap:12px; height:64px; }
+  header a { color:#fff; text-decoration:none; }
+  .brand { font-family:"Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif; font-weight:700; font-size:22px; letter-spacing:.5px; }
+  .brand span { color:var(--cyan); font-weight:600; }
+  main { padding:28px 0 48px; }
+  h1 { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-size:34px; margin:0 0 6px; color:var(--teal); }
+  h2 { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; color:var(--teal); }
+  p.lead { margin:0 0 20px; color:var(--muted); max-width:640px; }
+  .trial { background:#fff; border:1px solid var(--rule); border-left:5px solid var(--pass); border-radius:0 8px 8px 0; padding:18px 20px; display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; margin:0 0 22px; }
+  .trial h2 { margin:0 0 2px; font-size:22px; }
+  .trial p { margin:0; color:var(--muted); }
+  .btn { display:inline-block; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:6px; text-align:center; }
+  .btn.main { background:var(--teal); color:#fff; }
+  .btn.main:hover { background:#003a52; }
+  .btn.alt { background:#fff; color:var(--teal); border:1px solid var(--teal); }
+  .btn.alt:hover { background:var(--tint); }
+  .btn.go { background:var(--pass); color:#fff; }
+  .switch { display:inline-flex; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; margin:0 0 6px; }
+  .switch button { font:inherit; font-weight:700; border:0; background:transparent; color:var(--ink); padding:9px 16px; cursor:pointer; min-height:44px; }
+  .switch button[aria-pressed="true"] { background:var(--teal); color:#fff; }
+  .switch button:focus-visible, .btn:focus-visible { outline:3px solid var(--cyan); outline-offset:2px; }
+  .note { font-size:14px; color:var(--muted); margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:14px; }
+  .plan { background:#fff; border:1px solid var(--rule); border-top:4px solid var(--cyan); border-radius:0 0 8px 8px; padding:18px 18px 16px; display:flex; flex-direction:column; gap:6px; }
+  .plan.pop { border-top-color:var(--teal); }
+  .plan h3 { margin:0; font-size:20px; }
+  .tag { align-self:flex-start; font-size:12.5px; font-weight:700; color:var(--teal); background:var(--tint); padding:2px 8px; border-radius:4px; }
+  .price { font-size:30px; font-weight:700; color:var(--teal); line-height:1.1; margin-top:4px; }
+  .price small { font-size:15px; color:var(--muted); font-weight:400; }
+  .per { color:var(--muted); font-size:14.5px; margin:0 0 10px; }
+  .plan .btn { margin-top:auto; }
+  .other { font-size:13.5px; margin:6px 0 0; text-align:center; }
+  .other a { color:var(--teal); }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:14px; margin-top:28px; }
+  .box { background:#fff; border:1px solid var(--rule); border-left:5px solid var(--cyan); border-radius:0 8px 8px 0; padding:16px 20px; }
+  .box h2 { margin:0 0 6px; font-size:22px; }
+  .box ul { margin:0; padding-left:20px; }
+  .box li { margin:4px 0; }
+  footer { font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:14px; margin-top:28px; }
+  footer a { color:var(--teal); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">GEEKI <span>ATTEST</span></a></div></header>
+<main><div class="wrap">
+<h1>Plans and prices</h1>
+<p class="lead">Security awareness training and policy sign-off for your staff, with records that stay in your company's own folder. One price a year for the whole team: the more people, the less each one costs.</p>
+
+<div class="trial">
+  <div><h2>Try it free for 14 days</h2><p>Up to 10 people, every course and feature. Your key arrives by email within minutes.</p></div>
+  <a class="btn go" href="https://buy.polar.sh/polar_cl_aiRmPlOSCJRg1SwepH81c291sUvpsQsNaaBHE26SAYd" rel="noopener">Start free trial</a>
+</div>
+
+<div class="switch" role="group" aria-label="Currency">
+  <button type="button" data-c="ngn" aria-pressed="false">Naira (Nigeria)</button>
+  <button type="button" data-c="usd" aria-pressed="false">US dollars</button>
+</div>
+<p class="note" id="note"></p>
+
+<div class="grid" id="plans"></div>
+
+<div class="cols">
+  <div class="box"><h2>Every plan includes</h2><ul>
+    <li>Short narrated courses with checks and real-life scenarios: phishing, passwords and sign-in, devices and remote work, and the Nigeria Data Protection Act for staff, data handlers and leaders</li>
+    <li>Nigerian or American English narrators, chosen by each learner</li>
+    <li>Policy sign-off tied to the exact wording, with reminders for people who still owe it</li>
+    <li>Dated, tamper-evident records and a one-click evidence pack for auditors</li>
+    <li>Records kept in your own SharePoint, Google Drive or a folder you choose. Nothing about your staff is sent to Geeki Support</li>
+  </ul></div>
+  <div class="box"><h2>Good to know</h2><ul>
+    <li>A Windows app. Your licence key and download link come by email from licensing@geekiattest.com.</li>
+    <li>Naira plans are paid once a year: pay again before the end date to keep going. Dollar plans renew each year until you cancel.</li>
+    <li>If a plan ends, your records and evidence packs stay readable and can still be exported.</li>
+    <li>More than 250 people, or want to pay by invoice? Write to support@geekiattest.com.</li>
+  </ul></div>
+</div>
+
+<footer>Geeki Attest is made by Geeki Support Limited. Payments in naira are handled by Paystack and in US dollars by Polar. Questions: support@geekiattest.com.</footer>
+</div></main>
+<script>
+{
+const plans = [
+  { n: 5, ngn: 90000, usd: 90, ps: "https://paystack.shop/pay/geeki-attest-5", po: "https://buy.polar.sh/polar_cl_q3krKSHENvYI4rGIpGhT1fFoGZt9oysCYmGFy3K9Zs6", tag: "Small office" },
+  { n: 10, ngn: 150000, usd: 150, ps: "https://paystack.shop/pay/geeki-attest-10", po: "https://buy.polar.sh/polar_cl_DnDWxxi4ZxsFExJ5ZHfqMdT4v2MP737qOscyN4X8ZWC", tag: "" },
+  { n: 25, ngn: 300000, usd: 300, ps: "https://paystack.shop/pay/geeki-attest-25", po: "https://buy.polar.sh/polar_cl_ojBx7eKXfZ0hXcIAE1WIb1CPwdricvMF8084g0kY88w", tag: "" },
+  { n: 50, ngn: 500000, usd: 500, ps: "https://paystack.shop/pay/geeki-attest-50", po: "https://buy.polar.sh/polar_cl_9cfxpUb9tAmmJ6K62cWoY61yVmk2aRZgmDuGg2zndnL", tag: "" },
+  { n: 100, ngn: 800000, usd: 800, ps: "https://paystack.shop/pay/geeki-attest-100", po: "https://buy.polar.sh/polar_cl_F9XRuABqEhqyzM2Jgnsv9ovTL7KkgOT4Hn4K53yseNL", tag: "" },
+  { n: 250, ngn: 1500000, usd: 1500, ps: "https://paystack.shop/pay/geeki-attest-250", po: "https://buy.polar.sh/polar_cl_zfX6zUjMveAaHqDbi9V4bLHSGoF4j5ioiHocn4MpvGv", tag: "Best price per person" }
+];
+const fmt = (c, v) => c === "ngn" ? "₦" + v.toLocaleString("en-NG") : "$" + v.toLocaleString("en-US");
+let nigeria = false;
+try { nigeria = Intl.DateTimeFormat().resolvedOptions().timeZone === "Africa/Lagos" || /-NG$/i.test(navigator.language || ""); } catch {}
+let cur = nigeria ? "ngn" : "usd";
+function draw() {
+  document.querySelectorAll(".switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === cur)));
+  document.getElementById("note").textContent = cur === "ngn"
+    ? "Prices in naira, paid once a year by card, bank transfer or USSD."
+    : "Prices in US dollars, billed once a year. Sales tax, where it applies, is shown at checkout.";
+  document.getElementById("plans").innerHTML = plans.map((p) => {
+    const price = cur === "ngn" ? p.ngn : p.usd;
+    const per = Math.round(price / p.n);
+    const main = cur === "ngn" ? p.ps : p.po, other = cur === "ngn" ? p.po : p.ps;
+    return `<div class="plan${p.pop ? " pop" : ""}"><span class="tag"${p.tag ? "" : ' style="visibility:hidden" aria-hidden="true"'}>${p.tag || "Plan"}</span><h3>Up to ${p.n} people</h3>
+      <div class="price">${fmt(cur, price)} <small>a year</small></div>
+      <p class="per">${fmt(cur, per)} a person a year</p>
+      <a class="btn main" href="${main}" rel="noopener">${cur === "ngn" ? "Pay in naira" : "Pay in US dollars"}</a>
+      <p class="other"><a href="${other}" rel="noopener">${cur === "ngn" ? "Pay in US dollars instead" : "Pay in naira instead"}</a></p></div>`;
+  }).join("");
+}
+document.querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => { cur = b.dataset.c; draw(); }));
+draw();
+}
+</script>
+</body>
+</html>
