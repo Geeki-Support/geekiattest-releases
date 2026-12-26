@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Geeki Attest: common questions</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Answers about Geeki Attest: where records are kept, what it needs, how it is priced and how to get help.">
+<style>
+:root{--teal:#004A66;--deep:#062B3A;--cyan:#00AEEF;--ink:#14262E;--muted:#55666E;--rule:#D8E2E7;--tint:#EEF6FA;--bg:#F6F9FB;--pass:#1E7B4C;--passbg:#E8F5EE;--warn:#8A5A00;--warnbg:#FFF4DC}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+a{color:var(--teal)}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{background:var(--deep);color:#fff;border-bottom:4px solid var(--cyan);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{height:30px;width:auto;display:block}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:15.5px}
+.top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.14)}
+.top nav a[aria-current]{background:rgba(0,174,239,.25)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow","Segoe UI",sans-serif;color:var(--teal);line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:10px}h3{font-size:21px;margin-bottom:6px}
+.hero{background:linear-gradient(180deg,#fff,var(--tint));border-bottom:1px solid var(--rule);padding:48px 0 0}
+.hero .lead{font-size:20px;color:var(--muted);max-width:720px;margin:14px 0 22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;border:2px solid var(--teal);color:var(--teal);background:#fff}
+.btn.go{background:var(--teal);color:#fff}.btn:hover,.btn:focus-visible{filter:brightness(1.08)}
+.btn.soon{border-style:dashed;border-color:var(--muted);color:var(--muted);cursor:default;font-weight:600}
+.shot{border:1px solid var(--rule);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(6,43,58,.12);background:#fff}
+.hero .shot{border-bottom:0;border-radius:10px 10px 0 0}
+section{padding:56px 0}section.alt{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sub{color:var(--muted);max-width:720px;margin:0 0 26px}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--cyan);border-radius:0 8px 8px 0;padding:18px 20px}
+.alt .card{background:var(--bg)}
+.card p{margin:0;color:var(--muted)}.card.ok{border-left-color:var(--pass)}.card.warn{border-left-color:var(--warn);background:var(--warnbg)}
+.step b.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-size:17px;margin-bottom:10px}
+figure{margin:0}figcaption{padding:12px 4px 0;color:var(--muted);font-size:15.5px}figcaption b{color:var(--ink)}
+ul.tick{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.tick li{padding-left:30px;position:relative}ul.tick li:before{content:"";position:absolute;left:2px;top:.35em;width:16px;height:9px;border-left:3px solid var(--pass);border-bottom:3px solid var(--pass);transform:rotate(-45deg)}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.course{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.course b{display:block}.course span{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--tint);color:var(--teal);margin-bottom:6px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px;align-items:center}
+.files{display:grid;gap:10px;margin-top:18px}
+.files a{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px 16px;text-decoration:none;font-weight:700}
+.files a span{color:var(--muted);font-weight:400;font-size:14.5px;white-space:nowrap}
+.files a:hover,.files a:focus-visible{background:var(--tint)}
+.promise{background:var(--deep);color:#fff}.promise h2{color:#fff}.promise p,.promise li{color:#D5E6EE}.promise ul.tick li:before{border-color:var(--cyan)}
+details{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:0 18px;margin:0 0 10px}
+details summary{cursor:pointer;font-weight:700;padding:14px 0;list-style-position:outside}
+details[open] summary{border-bottom:1px solid var(--rule);margin-bottom:12px}details p,details ol,details ul{margin:0 0 14px;color:var(--ink)}
+ol.guide{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.guide>li{counter-increment:s;background:#fff;border:1px solid var(--rule);border-left:5px solid var(--cyan);border-radius:0 8px 8px 0;padding:16px 20px 16px 66px;position:relative}
+ol.guide>li:before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+ol.guide h3{margin-bottom:4px}ol.guide p{margin:0 0 6px;color:var(--muted)}ol.guide p:last-child{margin:0}
+.page{padding:40px 0 56px}.page h1{margin-bottom:8px}
+footer{background:var(--deep);color:#C5D8E0;padding:30px 0;font-size:15px}footer a{color:#fff}
+footer .wrap{display:flex;gap:18px 40px;flex-wrap:wrap;justify-content:space-between}
+footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media (max-width:640px){header.top{position:static}body{font-size:16px}section{padding:40px 0}.top nav a{padding:6px 8px;font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/" aria-label="Geeki Attest home"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 267.82" role="img" aria-label="Geeki Attest">
+  <title>Geeki Attest</title>
+  <g id="geeki-logo">
+    <path fill="#00AEEF" d="M682.2,5.5c-7.44,0-13.5,6.06-13.5,13.5v22.05h14.39c7.38,0,13.38-6,13.38-13.38V5.5h-14.27Z"/>
+    <path fill="#00AEEF" d="M224.89,128.05c0-20.07,16.27-36.34,36.34-36.34s36.34,16.27,36.34,36.34"/>
+    <path fill="#00AEEF" d="M411.61,128.05c0-20.07,16.27-36.34,36.34-36.34s36.34,16.27,36.34,36.34"/>
+    <path fill="#FFFFFF" d="M525.22,95.86l4.75,1.83c2.3.89,3.82,3.1,3.82,5.57v16.01c0,1.84-1.13,3.48-2.84,4.15l-3.17,1.23c.04,1.09.07,2.21.07,3.4s-.04,2.38-.11,3.58l-.23,3.71h-18.02c-4.02,0-7.28-3.26-7.28-7.29,0-31.33-26.61-56.58-58.44-54.34-27.56,1.94-49.56,24.8-50.52,52.41-.53,15.28,5.25,29.24,14.94,39.45,9.94,10.47,23.97,17,39.5,17,14.63,0,28.3-5.79,38.33-15.77.78-.77,1.82-1.23,2.92-1.23h22.4c.91,0,1.83.26,2.54.83,1.76,1.39,2.05,3.74.94,5.46h0c-14.73,22.67-39.93,36.35-66.97,36.35h-.16c-30.7,0-57.38-17.27-70.83-42.63-5.94-11.2-9.31-23.96-9.31-37.52,0-6.18.7-12.28,2.09-18.2-5.65-1.68-10.33-2.43-14.83-2.43s-9.49.8-15.53,2.61c1.35,5.9,2.04,11.95,2.04,18.02,0,1.18-.04,2.38-.11,3.58l-.23,3.71h-18.04c-4.02,0-7.29-3.29-7.29-7.31-.01-30.07-24.39-54.45-54.46-54.45s-56.02,25.97-54.45,57.26c1.36,27.23,23.16,49.57,50.35,51.58,16.13,1.19,31.42-4.72,42.4-15.62.78-.77,1.82-1.23,2.91-1.23h22.28c1,0,2.02.27,2.79.91,1.66,1.4,1.92,3.7.82,5.37,0,0,0,0,0,0-14.87,22.76-39.95,36.35-67.1,36.35-44.27,0-80.15-35.88-80.15-80.15,0-1.17.03-2.31.07-3.4l-3.16-1.24c-1.7-.67-2.83-2.31-2.83-4.14v-16c0-2.47,1.52-4.68,3.82-5.57l9.7-3.74c13.19-28.03,41.48-46.06,72.55-46.06,27.96,0,53.86,14.61,68.35,38.34,9.6-3.11,17.51-4.5,25.32-4.5s15.33,1.33,24.59,4.29c14.51-23.6,40.37-38.14,68.24-38.14,31.08,0,59.37,18.02,72.55,46.03l4.98,1.93Z"/>
+    <path fill="#FFFFFF" d="M683.08,54.18h-14.39v138.92c0,7.34,5.97,13.31,13.31,13.31h14.46V67.57c0-7.38-6-13.38-13.38-13.38Z"/>
+    <path fill="#FFFFFF" d="M150.98,53.09c-9.45,0-17.13,7.68-17.13,17.13v3.07c-11.08-13.3-30.03-24.23-54.51-24.23C34.11,49.07,0,83.63,0,129.47s34.11,79.87,79.33,79.87c22.49,0,41.62-8.94,54.24-24.93v4.88c0,33.45-26.35,53.44-51.83,53.44-10.07,0-21.13-3.63-29.67-9.76-6.63-4.56-11.7-10.19-15.96-17.73l-1.14-2.01h-2.32c-6.74,0-12.86,3.96-15.62,10.11-2.76,6.15-1.66,13.34,2.81,18.39,14.93,16.83,36.72,26.1,61.37,26.1,20.75,0,42.78-8.97,57.46-23.36,15.26-14.62,22.68-34.15,22.68-59.73V53.09h-10.37ZM81.75,182.92c-35.44,0-53.98-27.02-53.98-53.71v-.27c0-30.47,22.97-53.44,53.44-53.44,21.99,0,34.35,10.1,40.88,18.61,7.81,9.88,12.29,22.77,12.29,35.3-.25,14.64-5.58,28.18-14.97,38.08-9.84,10.1-22.86,15.43-37.67,15.43Z"/>
+    <path fill="#FFFFFF" d="M640.57,206.42c5.67,0,10.82-3.34,13.13-8.52,2.31-5.17,1.36-11.24-2.43-15.46l-54.48-60.71,48.52-44.22c4.06-3.7,5.46-9.63,3.47-14.76-1.99-5.13-7.01-8.57-12.51-8.57h-1.54l-59.41,54.26V13.41c0-7.4-6.02-13.41-13.41-13.41h-14.36v206.42h14.36c7.4,0,13.41-6.02,13.41-13.41v-56.96l63.48,70.37h1.76Z"/>
+    <path fill="#FFFFFF" d="M709.48,52.13v1.36h-2.63v6.86h-1.63v-6.86h-2.63v-1.36h6.89ZM718.37,60.35l-.3-4.84c-.03-.64-.03-1.42-.06-2.3h-.09c-.21.73-.45,1.69-.7,2.45l-1.48,4.56h-1.69l-1.48-4.69c-.15-.64-.39-1.6-.57-2.33h-.09c0,.76-.03,1.54-.06,2.3l-.3,4.84h-1.57l.61-8.22h2.45l1.42,4.02c.18.64.33,1.24.54,2.09h.03c.21-.76.39-1.45.57-2.06l1.42-4.05h2.36l.63,8.22h-1.63Z"/>
+  </g>
+  <rect id="divider" x="768" y="4" width="8" height="228" rx="4" fill="#00AEEF"/>
+  <path id="app-name" fill="#FFFFFF" d="M855.29 206.40L829.14 206.40L890.86 56.40L908 56.40L969.29 206.40L942.71 206.40L894.71 84.90L903.71 84.90L855.29 206.40ZM939.07 177.47L859.57 177.47L859.57 156.04L939.07 156.04L939.07 177.47ZM1045.36 206.40L1020.71 206.40L1020.71 60.69L1045.36 60.69L1045.36 206.40ZM1094.21 78.90L971.86 78.90L971.86 56.40L1094.21 56.40L1094.21 78.90ZM1182.29 206.40L1157.64 206.40L1157.64 60.69L1182.29 60.69L1182.29 206.40ZM1231.14 78.90L1108.79 78.90L1108.79 56.40L1231.14 56.40L1231.14 78.90ZM1290.07 206.40L1265.43 206.40L1265.43 56.40L1290.07 56.40L1290.07 206.40ZM1366.36 206.40L1282.36 206.40L1282.36 183.90L1366.36 183.90L1366.36 206.40ZM1359.07 140.61L1282.36 140.61L1282.36 118.97L1359.07 118.97L1359.07 140.61ZM1365.29 78.90L1282.36 78.90L1282.36 56.40L1365.29 56.40L1365.29 78.90ZM1442.64 208.54L1442.64 208.54Q1424.86 208.54 1412.43 202.11Q1400.00 195.69 1390.14 183.26L1390.14 183.26L1406.86 166.54Q1413.07 175.54 1421.64 180.58Q1430.21 185.61 1443.50 185.61L1443.50 185.61Q1455.93 185.61 1463.32 180.47Q1470.71 175.33 1470.71 166.33L1470.71 166.33Q1470.71 158.83 1466.86 154.11Q1463.00 149.40 1456.68 146.29Q1450.36 143.19 1442.75 140.72Q1435.14 138.26 1427.54 135.15Q1419.93 132.04 1413.61 127.33Q1407.29 122.61 1403.43 115.11Q1399.57 107.61 1399.57 96.04L1399.57 96.04Q1399.57 82.76 1406.11 73.44Q1412.64 64.11 1423.79 59.19Q1434.93 54.26 1448.64 54.26L1448.64 54.26Q1463.43 54.26 1475.11 60.04Q1486.79 65.83 1494.07 74.83L1494.07 74.83L1477.36 91.54Q1470.93 84.26 1463.96 80.72Q1457.00 77.19 1448.00 77.19L1448.00 77.19Q1436.86 77.19 1430.54 81.69Q1424.21 86.19 1424.21 94.33L1424.21 94.33Q1424.21 101.19 1428.07 105.36Q1431.93 109.54 1438.25 112.44Q1444.57 115.33 1452.18 117.90Q1459.79 120.47 1467.39 123.69Q1475.00 126.90 1481.32 131.94Q1487.64 136.97 1491.50 144.90Q1495.36 152.83 1495.36 164.83L1495.36 164.83Q1495.36 184.97 1481.11 196.76Q1466.86 208.54 1442.64 208.54ZM1588.79 206.40L1564.14 206.40L1564.14 60.69L1588.79 60.69L1588.79 206.40ZM1637.64 78.90L1515.29 78.90L1515.29 56.40L1637.64 56.40L1637.64 78.90Z"/>
+</svg>
+</a><nav aria-label="Main"><a href="/#how">How it works</a><a href="/#courses">Courses</a><a href="/#proof">For auditors</a><a href="/pricing/">Prices</a><a href="/guide/">Setup guide</a><a href="/questions/" aria-current="page">Questions</a></nav></div></header>
+<main>
+<div class="page"><div class="wrap" style="max-width:820px"><h1>Common questions</h1><p class="sub">Straight answers before you try it.</p><details open><summary>What is Geeki Attest?</summary><p>A Windows app. Staff take short narrated security courses and sign your company policies in it. Each result becomes a dated record that cannot be quietly edited. A manager sees who is up to date and exports an evidence pack for an auditor, an insurer or a client.</p></details><details><summary>Does it work on a Mac or a phone?</summary><p>Not yet. Geeki Attest runs on Windows 10 and Windows 11. A browser version for other devices is planned, with no date.</p></details><details><summary>Where are our staff records kept?</summary><p>In a folder your company chooses: a SharePoint library synced by OneDrive, Google Drive for desktop, or a shared network folder. Geeki Support has no copy and no way to read them.</p></details><details><summary>What does the app send over the internet?</summary><p>Sign-in with Microsoft (name and email address only), a fingerprint of each record so it can be stamped with the time (never the record itself), and a check for a newer version. A manager can also choose to send reminder or invite emails from their own mailbox. The full list is inside the app under Settings, Privacy.</p></details><details><summary>Not all our staff have Microsoft 365. Can we still use it?</summary><p>Yes. Staff without a Microsoft work account join with an invite and a code that their manager sends from the app. The manager who sets the company up needs a Microsoft work account for now. You also need one folder everyone can reach.</p></details><details><summary>How do I install it?</summary><p>After you start a trial or buy a plan, an email from licensing@geekiattest.com brings your licence key and the download link. Run the installer on each computer. The <a href="/guide/">setup guide</a> walks through the rest.</p></details><details><summary>Windows says "Windows protected your PC". Is that normal?</summary><p>For now, yes. The installer is not yet signed with a publisher certificate, so Windows does not recognise the publisher. Choose More info, then Run anyway. A signed installer is being arranged. Only download the installer from the link in the email from licensing@geekiattest.com.</p></details><details><summary>How long does setup take?</summary><p>For a small company, plan on under an hour: make the shared folder, install the app, add your people and choose the courses. Staff then need a few minutes each to install and sign in.</p></details><details><summary>How do we know a record was not edited?</summary><p>Each record carries a fingerprint of its contents and a signed time stamp from a service outside your company. Change one letter and the fingerprint no longer matches the stamp. Each record also points to the person's previous one, so a deleted record leaves a gap. An auditor can check a whole pack in the app, or one record at <a href="/verify/">geekiattest.com/verify</a>.</p></details><details><summary>Which rules does the training help with?</summary><p>The evidence pack lists the staff training rules your assigned courses support, such as the Nigeria Data Protection Act, and the Central Bank of Nigeria or Nigerian Communications Commission rules if you tick that they apply to you. Training supports those rules. It does not by itself make a company compliant.</p></details><details><summary>Can it run phishing tests?</summary><p>It does not send test emails. Staff practise on a built-in inbox of pretend emails. If you run phishing tests in another tool, such as Microsoft's Attack simulation training, you can file the results in Geeki Attest so they appear in your evidence pack.</p></details><details><summary>How is it priced?</summary><p>One price a year for the whole team, for 5, 10, 25, 50, 100 or 250 people. Pay in naira through Paystack or in US dollars through Polar. See <a href="/pricing/">plans and prices</a>.</p></details><details><summary>What happens if we stop paying?</summary><p>You can no longer assign training, publish policies or invite people. Every record and evidence pack stays readable, and you can still export them.</p></details><details><summary>Can we use our own policies?</summary><p>Yes. Paste or write your policy, or start from a template. Each sign-off is tied to the exact wording, and a new version asks everyone to sign again.</p></details><details><summary>How do I get help?</summary><p>Write to <a href="mailto:support@geekiattest.com">support@geekiattest.com</a>. A person at Geeki Support Limited in Lagos answers within one working day.</p></details><div class="cta" style="margin:26px 0 0"><a class="btn go" href="/pricing/">See plans and prices</a><a class="btn" href="/guide/">Read the setup guide</a></div></div></div>
+</main>
+<footer><div class="wrap"><div>Geeki Attest is made by Geeki Support Limited, Lagos, Nigeria.<br>Help: <a href="mailto:support@geekiattest.com">support@geekiattest.com</a>, answered within one working day.</div>
+<nav aria-label="Footer"><a href="/pricing/">Prices</a><a href="/guide/">Setup guide</a><a href="/questions/">Questions</a><a href="/verify/">Check a record</a><a href="/check/">Free staff risk check</a><a href="https://www.geekisupport.com/privacy-policy" rel="noopener">Privacy</a><a href="https://www.geekisupport.com/products" rel="noopener">Geeki Support</a></nav></div></footer>
+</body>
+</html>
